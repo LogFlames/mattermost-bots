@@ -1,7 +1,7 @@
-from eliasmamo_import import *
+from archive.translator.eliasmamo_import import *
 from secret import TOKEN, OPENAI_API_KEY
-from dictionary import get_dictionary
-from translator_conf import TranslateChannelsConf, ChannelSettings
+from archive.translator.dictionary import get_dictionary
+from archive.translator.translator_conf import TranslateChannelsConf, ChannelSettings
 import openai
 import os
 import time
