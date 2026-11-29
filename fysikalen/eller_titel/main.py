@@ -1,6 +1,6 @@
 from eliasmamo_import import *
 from secret import TOKEN
-from configuration import CHANNEL_ID, SPREADSHEET_ID
+from configuration import CHANNEL_ID, SPREADSHEET_ID, SHEET_GID
 import time
 
 import os.path
@@ -15,7 +15,7 @@ from googleapiclient.errors import HttpError
 SCOPES = ['https://www.googleapis.com/auth/spreadsheets.readonly']
 
 # The ID and range of a sample spreadsheet.
-RANGE_NAME = 'A2:A'
+RANGE_NAME = 'D2:D'
 
 def read_sheet():
     creds = None
@@ -40,15 +40,17 @@ def read_sheet():
 
         # Call the Sheets API
         sheet = service.spreadsheets()
+        metadata = sheet.get(spreadsheetId=SPREADSHEET_ID).execute()
+        title = next(s['properties']['title'] for s in metadata['sheets'] if s['properties']['sheetId'] == SHEET_GID)
         result = sheet.values().get(spreadsheetId=SPREADSHEET_ID,
-                                    range=RANGE_NAME).execute()
+                                    range=f"'{title}'!{RANGE_NAME}").execute()
         values = result.get('values', [])
 
         if not values:
             print('No data found.')
             return []
 
-        return [f"Earhart eller {row[0]}" for row in values]
+        return [f"Troja eller {row[0]}" for row in values]
     except HttpError as err:
         print(err)
 
