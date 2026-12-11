@@ -1,6 +1,6 @@
-from eliasmamo_import import *
+from archive.fysiksektionen.eliasmamo_import import *
 from secret import TOKEN
-from configuration import *
+from archive.fysiksektionen.configuration import *
 import json
 from tqdm import tqdm
 

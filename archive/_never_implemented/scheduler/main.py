@@ -6,9 +6,9 @@
 # pyright: reportAny=false
 # pyright: reportMissingParameterType=false
 
-from eliasmamo_import import *
+from archive._never_implemented.scheduler.eliasmamo_import import *
 from secret import TOKEN
-from configuration import SCHEDULED_MESSAGES_CHANNEL_ID, SCHEDULED_MESSAGES_POST_ID, CHANNEL_KEYWORDS
+from archive._never_implemented.scheduler.configuration import SCHEDULED_MESSAGES_CHANNEL_ID, SCHEDULED_MESSAGES_POST_ID, CHANNEL_KEYWORDS
 import json
 import datetime
 import re

@@ -1,0 +1,13 @@
+[Unit]
+Description=Start F26-bot
+After=multi-user.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=30
+Environment=PYTHONUNBUFFERED=TRUE
+ExecStart=/bin/python3 /opt/mattermost_bots/mattermost-bots/f26/main.py
+
+[Install]
+WantedBy=multi-user.target

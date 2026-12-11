@@ -1,6 +1,6 @@
-from eliasmamo_import import *
+from archive.team_bots.f25.eliasmamo_import import *
 from secret import TOKEN
-from configuration import *
+from archive.team_bots.f25.configuration import *
 
 def new_user(driver, data):
     add_to_default_channels(driver, data, TEAM_ID, CHANNELS)

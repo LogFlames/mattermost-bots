@@ -1,9 +1,9 @@
-from eliasmamo_import import *
+from archive.team_bots.f26.eliasmamo_import import *
 from secret import TOKEN
 import time
 from threading import Thread
 
-FOHSARE = ("adt5q1g55i8dbnorfmdmp367dy", "fixxox8xyjb9dm8cffikeitgew", "cwewz5kw1jdkzxi7z1cqfhof5e")
+FOHSARE = ("1a7a3s9um78p98zsz1k35a5k8r", "5d85r8gsn7dcjyeo48o4j41cjo", "76n3u5yp9tb53mnsjcky7rs9ih")
 
 def update_user_status(driver: Driver):
     while True:

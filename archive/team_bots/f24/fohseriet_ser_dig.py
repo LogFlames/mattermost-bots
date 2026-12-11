@@ -1,4 +1,4 @@
-from eliasmamo_import import *
+from archive.team_bots.f24.eliasmamo_import import *
 from secret import TOKEN
 import json
 import time

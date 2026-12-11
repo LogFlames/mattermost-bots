@@ -1,6 +1,6 @@
-from eliasmamo_import import *
-from configuration import NAMNDER
-from gint import get_group_members
+from archive._never_implemented.gadminintegration.eliasmamo_import import *
+from archive._never_implemented.gadminintegration.configuration import NAMNDER
+from archive._never_implemented.gadminintegration.gint import get_group_members
 from secret import TOKEN
 
 def main():

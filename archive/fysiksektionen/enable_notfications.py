@@ -1,4 +1,4 @@
-from eliasmamo_import import *
+from archive.fysiksektionen.eliasmamo_import import *
 from secret import TOKEN
 
 def main():
