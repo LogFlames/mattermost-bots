@@ -4,7 +4,7 @@ from secret import TOKEN
 
 SETTINGS_URL = "https://mattermost.fysiksektionen.se/plugins/se.fysiksektionen.mattermost.bot-settings/bots/website-publisher/settings"
 
-POSTABLE_CHANNELS = {}
+POSTABLE_CHANNELS = set()
 LANG = {}
 EMOJI_MAP = {}
 NAMND_EMAIL_MAP = {}
@@ -20,8 +20,8 @@ def refresh_configuration():
     settings = response.json()
 
     mappings = (
-        (POSTABLE_CHANNELS, {channel["channel_id"]: channel["name"] for channel in settings["channels"]}),
-        (LANG, {channel["name"]: channel["language"] for channel in settings["channels"]}),
+        (POSTABLE_CHANNELS, {channel["channel_id"] for channel in settings["channels"]}),
+        (LANG, {channel["channel_id"]: channel["language"] for channel in settings["channels"]}),
         (EMOJI_MAP, {committee["emoji"]: committee["key"] for committee in settings["committees"]}),
         (NAMND_EMAIL_MAP, {committee["key"]: committee["email"] for committee in settings["committees"]}),
         (NAMND_FORMATTED_NAME, {committee["key"]: committee["name_sv"] for committee in settings["committees"]}),

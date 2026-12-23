@@ -127,7 +127,7 @@ def handle_reaction_added(driver: Driver, data, CHANNEL_ID_TO_TEAM_URL):
     else:
         title = html_escape_codes(remove_emojis(lines[0]))
 
-    lang = LANG[POSTABLE_CHANNELS[post["channel_id"]]]
+    lang = LANG[post["channel_id"]]
 
     message = transform_mattermost_message_to_website_html(driver, post["message"], namnd, lang, files_to_include)
 
@@ -202,7 +202,7 @@ def handle_posted(driver: Driver, data):
     files_to_include = []
     if "files" in publish_data:
         files_to_include = publish_data["files"]
-    lang = LANG[POSTABLE_CHANNELS[publish_content_post["channel_id"]]]
+    lang = LANG[publish_content_post["channel_id"]]
     content = transform_mattermost_message_to_website_html(driver, publish_content_post["message"], namnd, lang, files_to_include)
     title = html_escape_codes(remove_emojis(post["message"]))
 
