@@ -1,7 +1,7 @@
 from eliasmamo_import import *
 from secret import TOKEN
 from publish import create_wp_post, update_wp_post, upload_wp_image
-from configuration import AUTHENTICATED_USERS, POSTABLE_CHANNELS, EMOJI_MAP, LANG, NAMND_EMAIL_MAP, NAMND_FORMATTED_NAME, NAMND_FORMATTED_NAME_EN
+from configuration import AUTHENTICATED_USERS, POSTABLE_CHANNELS, EMOJI_MAP, LANG, NAMND_EMAIL_MAP, NAMND_FORMATTED_NAME, NAMND_FORMATTED_NAME_EN, refresh_configuration
 import json
 import markdown
 import re
@@ -68,6 +68,8 @@ def handle_reaction_added(driver: Driver, data, CHANNEL_ID_TO_TEAM_URL):
 
     if reaction["user_id"] == driver.client.userid:
         return
+
+    refresh_configuration()
 
     if reaction["emoji_name"] not in EMOJI_MAP:
         return 
@@ -162,6 +164,8 @@ def handle_posted(driver: Driver, data):
     if post["user_id"] == driver.client.userid:
         return
 
+    refresh_configuration()
+
     if not post["root_id"]:
         send_dm(driver, post["user_id"], "Titles should be written as a reply in the thread of the message.")
         print(f"{post['user_id']} sent a direct DM, answered that titles should be written in a thread.")
@@ -230,6 +234,7 @@ def main():
 
     driver.login()
 
+    refresh_configuration()
     CHANNEL_ID_TO_TEAM_URL = get_teams_name(driver)
 
     ws = WebSocket(TOKEN)
